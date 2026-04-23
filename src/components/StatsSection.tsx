@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { ExternalLink, BarChart3 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import infoClimateFallback from "@/assets/info-cambio-climatico-guate.png";
-import infoDeforestation from "@/assets/info-deforestacion-guate.jpeg";
-import infoRenewable from "@/assets/info-renovables-guate.jpeg";
+import statsCO2 from "@/assets/stats-co2-emisiones.png";
+import statsTemp from "@/assets/stats-temperatura-nasa.png";
+import statsForestFactor from "@/assets/stats-perdida-forestal-factor.png";
+import statsForestEcozona from "@/assets/stats-perdida-forestal-ecozona.png";
 
 type Stat = {
   id: string;
@@ -12,10 +12,8 @@ type Stat = {
   source: string;
   sourceUrl: string;
   category: "climate" | "deforestation" | "renewable";
-} & (
-  | { kind: "iframe"; embedUrl: string; fallbackImage: string; width: number; height: number }
-  | { kind: "image"; image: string }
-);
+  image: string;
+};
 
 const categoryStyles: Record<string, string> = {
   climate: "bg-climate text-white",
@@ -32,78 +30,55 @@ const categoryLabels: Record<string, string> = {
 const stats: Stat[] = [
   {
     id: "s1",
-    kind: "iframe",
     title: "Emisiones de CO₂ a nivel mundial",
-    description: "Visualización interactiva de las emisiones globales de dióxido de carbono y otros gases de efecto invernadero.",
+    description: "Evolución de las emisiones globales de dióxido de carbono (excluyendo uso de la tierra y silvicultura) desde 1970 hasta 2024.",
     source: "Banco Mundial",
     sourceUrl: "https://datos.bancomundial.org/tema/cambio-climatico",
     category: "climate",
-    embedUrl: "https://datos.bancomundial.org/share/widget?indicators=EN.GHG.CO2.MT.CE.AR5",
-    fallbackImage: infoClimateFallback,
-    width: 450,
-    height: 300,
+    image: statsCO2,
   },
   {
     id: "s2",
-    kind: "image",
     title: "Aumento de la temperatura global",
-    description: "Indicador de la NASA sobre el incremento sostenido de la temperatura promedio del planeta a lo largo de las últimas décadas.",
+    description: "Anomalía de temperatura terrestre desde 1880, según el indicador oficial de la NASA sobre el calentamiento global.",
     source: "NASA — Earth Indicators",
     sourceUrl: "https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/",
     category: "climate",
-    image: infoClimateFallback,
+    image: statsTemp,
   },
   {
     id: "s3",
-    kind: "image",
-    title: "Pérdida forestal mundial",
-    description: "Radiografía de la deforestación global y el impacto sobre los ecosistemas, biodiversidad y el clima del planeta.",
+    title: "Pérdida forestal por factor predominante",
+    description: "Distribución de la pérdida de cobertura forestal mundial según el factor que la origina: incendios, agricultura, silvicultura, deforestación y urbanización.",
     source: "National Geographic",
     sourceUrl: "https://www.nationalgeographic.com.es/medio-ambiente/radiografia-perdida-bosques-mundo_18183",
     category: "deforestation",
-    image: infoDeforestation,
+    image: statsForestFactor,
   },
   {
     id: "s4",
-    kind: "image",
-    title: "Bosques en riesgo: cifras globales",
-    description: "Datos clave sobre la pérdida acumulada de cobertura forestal y su correlación con las emisiones de carbono.",
+    title: "Pérdida forestal por ecozona",
+    description: "Pérdida anual de bosques en millones de hectáreas, segmentada por ecozona (tropical, boreal, templada y subtropical) entre 2001 y 2020.",
     source: "National Geographic",
     sourceUrl: "https://www.nationalgeographic.com.es/medio-ambiente/radiografia-perdida-bosques-mundo_18183",
-    category: "renewable",
-    image: infoRenewable,
+    category: "deforestation",
+    image: statsForestEcozona,
   },
 ];
 
 const StatCard = ({ stat, index }: { stat: Stat; index: number }) => {
-  const [iframeFailed, setIframeFailed] = useState(false);
-
   return (
     <article
       className="group bg-card rounded-2xl overflow-hidden shadow-card border border-border/50 hover:shadow-soft hover:-translate-y-1 transition-all duration-300 animate-slide-up opacity-0 flex flex-col"
       style={{ animationDelay: `${index * 0.08}s`, animationFillMode: "forwards" }}
     >
       <div className="relative w-full overflow-hidden bg-muted flex items-center justify-center" style={{ aspectRatio: "16 / 9" }}>
-        {stat.kind === "iframe" && !iframeFailed ? (
-          <iframe
-            src={stat.embedUrl}
-            width={stat.width}
-            height={stat.height}
-            frameBorder="0"
-            scrolling="no"
-            loading="lazy"
-            title={stat.title}
-            onError={() => setIframeFailed(true)}
-            className="max-w-full max-h-full"
-          />
-        ) : (
-          <img
-            src={stat.kind === "iframe" ? stat.fallbackImage : stat.image}
-            alt={stat.title}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        )}
+        <img
+          src={stat.image}
+          alt={stat.title}
+          loading="lazy"
+          className="w-full h-full object-contain bg-white group-hover:scale-105 transition-transform duration-500"
+        />
       </div>
 
       <div className="p-5 flex flex-col flex-1">
