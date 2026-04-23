@@ -22,13 +22,12 @@ const ContentCard = ({ item, index }: Props) => {
     >
       <div className="relative aspect-video w-full overflow-hidden bg-muted">
         {item.kind === "video" ? (
-          <iframe
-            src={`https://www.youtube.com/embed/${item.youtubeId}`}
-            title={item.title}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full"
+          <video
+            src={item.src}
+            controls
+            preload="metadata"
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover bg-black"
           />
         ) : (
           <img

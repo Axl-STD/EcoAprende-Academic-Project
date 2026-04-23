@@ -3,6 +3,7 @@ import { Leaf } from "lucide-react";
 const links = [
   { href: "#inicio", label: "Inicio" },
   { href: "#contenido", label: "Contenido" },
+  { href: "#estadisticas", label: "Estadísticas" },
   { href: "#quizzes", label: "Quizzes" },
 ];
 
